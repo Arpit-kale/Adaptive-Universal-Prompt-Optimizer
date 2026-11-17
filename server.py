@@ -7,7 +7,7 @@ that dynamically optimizes ANY user prompt — whether it's an educational expla
 academic research, code generation, technical tutorial, strategic analysis, or general problem solving.
 
 Modes of Operation:
-  1. Standard MCP Server: Speaks JSON-RPC over stdio for Claude Desktop, Claude Code, Cursor, etc.
+  1. Standard MCP Server: Speaks JSON-RPC over stdio for Claude Desktop, Claude Code, Cursor, etc```````````````````````````````````.
   2. Standalone CLI: Run `python server.py "your prompt here"` to optimize directly in terminal.
 """
 
@@ -1147,7 +1147,7 @@ if __name__ == "__main__":
     elif args.interactive:
         run_interactive_cli(query_text)
     elif query_text:
-        result = optimize_prompt(user_query=query_text)
+        result = optimize_prompt(user_query=query_text, skip_clarification=True)
         print("\n" + "=" * 65)
         print(f"OPTIMIZED PROMPT FOR: '{query_text}'")
         print("=" * 65)
