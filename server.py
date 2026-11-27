@@ -237,7 +237,7 @@ def evaluate_prompt_universally(raw_query: str, system_prompt: str, user_prompt:
             flaws.append("Assessment: Fewer than half of the original query's key terms are preserved in the prompt.")
     else:
         a_score += 12.0
-
+ 
     # Objective / task framing density (0, 1, or 2+ keywords = graduated)
     obj_keywords = ["objective", "task", "inquiry", "requirements", "deliver", "goal", "specification", "purpose", "scope"]
     obj_count = _count(user_lower, obj_keywords)
@@ -1147,7 +1147,7 @@ if __name__ == "__main__":
     elif args.interactive:
         run_interactive_cli(query_text)
     elif query_text:
-        result = optimize_prompt(user_query=query_text, skip_clarification=True)
+        result = optimize_prompt(user_query=query_text)
         print("\n" + "=" * 65)
         print(f"OPTIMIZED PROMPT FOR: '{query_text}'")
         print("=" * 65)
